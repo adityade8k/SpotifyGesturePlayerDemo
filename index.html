@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify 3D Playlist Controller</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app-shell">
+      <canvas id="three-canvas" aria-label="3D Spotify playlist carousel"></canvas>
+
+      <section id="login-gate" aria-live="polite">
+        <p class="eyebrow">Spotify Playlist</p>
+        <h1>Carousel</h1>
+        <p id="login-state" class="login-state">Signed out</p>
+        <p id="playlist-status">Log in with Spotify to load the playlist.</p>
+        <button id="login-button" type="button">Log in with Spotify</button>
+      </section>
+
+      <section id="hud" aria-live="polite">
+        <div class="track-panel">
+          <div>
+            <p id="selected-count" class="track-count">0 / 0</p>
+            <h2 id="track-title">No track selected</h2>
+            <p id="track-artist">-</p>
+          </div>
+          <p id="track-album">-</p>
+        </div>
+
+        <div class="transport">
+          <p id="playlist-name" class="playlist-name">Playlist</p>
+          <button id="play-button" type="button">
+            <span class="play-symbol" aria-hidden="true"></span>
+            <span id="play-label">Play</span>
+          </button>
+        </div>
+
+        <p id="playback-status">Playback idle.</p>
+
+        <div class="hidden-actions" aria-hidden="true">
+          <button id="logout-button" type="button">Log out</button>
+          <button id="pause-button" type="button">Pause</button>
+          <button id="prev-button" type="button">Prev</button>
+          <button id="next-button" type="button">Next</button>
+          <button id="open-button" type="button">Open in Spotify</button>
+          <button id="refresh-button" type="button">Refresh Playlist</button>
+        </div>
+      </section>
+
+      <div id="front-marker" aria-hidden="true"></div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
